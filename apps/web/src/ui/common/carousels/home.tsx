@@ -511,8 +511,8 @@ function getRelevantMondays(referenceDate = new Date()) {
   const todayNormalized = new Date(referenceDate).setHours(0, 0, 0, 0);
   const lastMondayNormalized = new Date(lastMonday).setHours(0, 0, 0, 0);
 
-  // If today is past the last Monday of the current month, return next month's Mondays
-  if (todayNormalized > lastMondayNormalized) {
+  // If today is on or past the last Monday of the current month, return next month's Mondays
+  if (todayNormalized >= lastMondayNormalized) {
     const nextMonthDate = new Date(year, month + 1, 1);
     return getMondaysForMonth(nextMonthDate.getFullYear(), nextMonthDate.getMonth());
   }

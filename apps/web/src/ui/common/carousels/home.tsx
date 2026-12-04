@@ -479,11 +479,18 @@ const formatRplExamDates = (
   );
 };
 
-function getRelevantMondays(referenceDate = new Date()) {
-  // Helper function to get all Mondays for a specific year and month
-  const getMondaysForMonth = (year: any, month: any) => {
-    const mondays = [];
-    // Start at the 1st of the month
+interface GetRelevantMondaysOptions {
+  excludeDecemberHolidayMondays?: boolean;
+}
+
+function getRelevantMondays(
+  referenceDate: Date = new Date(),
+  options: GetRelevantMondaysOptions = {},
+): Date[] {
+  const { excludeDecemberHolidayMondays = true } = options;
+
+  const getMondaysForMonth = (year: number, month: number): Date[] => {
+    const mondays: Date[] = [];
     const date = new Date(year, month, 1);
 
     // Find the first Monday of the month (getDay(): 0 = Sun, 1 = Mon, etc.)
@@ -493,8 +500,13 @@ function getRelevantMondays(referenceDate = new Date()) {
 
     // Add 7 days at a time while staying in the same month
     while (date.getMonth() === month) {
-      mondays.push(new Date(date)); // push a new clone of the date
+      mondays.push(new Date(date));
       date.setDate(date.getDate() + 7);
+    }
+
+    // In December (month 11), keep only the first two Mondays when enabled
+    if (excludeDecemberHolidayMondays && month === 11) {
+      return mondays.slice(0, 2);
     }
 
     return mondays;
@@ -503,15 +515,13 @@ function getRelevantMondays(referenceDate = new Date()) {
   const year = referenceDate.getFullYear();
   const month = referenceDate.getMonth();
 
-  // Get Mondays for the current month
   const currentMonthMondays = getMondaysForMonth(year, month);
   const lastMonday = currentMonthMondays[currentMonthMondays.length - 1];
 
-  // Compare dates (ignoring time of day by using setHours(0,0,0,0) for clean comparison)
   const todayNormalized = new Date(referenceDate).setHours(0, 0, 0, 0);
-  const lastMondayNormalized = new Date(lastMonday).setHours(0, 0, 0, 0);
+  const lastMondayNormalized = lastMonday ? new Date(lastMonday).setHours(0, 0, 0, 0) : -Infinity;
 
-  // If today is on or past the last Monday of the current month, return next month's Mondays
+  // Once on or past the last active Monday of the month, roll over to next month
   if (todayNormalized >= lastMondayNormalized) {
     const nextMonthDate = new Date(year, month + 1, 1);
     return getMondaysForMonth(nextMonthDate.getFullYear(), nextMonthDate.getMonth());

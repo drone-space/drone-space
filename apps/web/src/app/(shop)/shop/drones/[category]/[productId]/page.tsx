@@ -191,6 +191,10 @@ export default async function DroneDetail({ params }: { params: Promise<typePara
                   )}
                 </Flex>
 
+                <Text inherit c={'dimmed'} fz={'sm'} mt={'md'}>
+                  Prices are inclusive of VAT
+                </Text>
+
                 {product?.additionalCosts && (
                   <Group gap={5} mt={5} c={'dimmed'} align="start" wrap="nowrap">
                     <Group mt={4}>

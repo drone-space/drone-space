@@ -149,6 +149,10 @@ export default function Grid({ data }: { data: typeDrone }) {
                 </>
               )}
             </Text>
+
+            <Text inherit c={'dimmed'} fz={'xs'}>
+              Prices are inclusive of VAT
+            </Text>
           </Stack>
 
           <Group gap={'xs'} mt={'md'}>

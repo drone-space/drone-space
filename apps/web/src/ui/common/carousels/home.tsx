@@ -104,12 +104,14 @@ export default function Home() {
             </Text>
           </Text>
 
-          <Text inherit>
-            KCAA Exam Dates: <Text component="br" hiddenFrom="xs" />
-            <Text component={'span'} inherit fw={'bold'}>
-              {formatRplExamDates(rplExamDates)}
+          {formatRplExamDates(rplExamDates) && (
+            <Text inherit>
+              KCAA Exam Dates: <Text component="br" hiddenFrom="xs" />
+              <Text component={'span'} inherit fw={'bold'}>
+                {formatRplExamDates(rplExamDates)}
+              </Text>
             </Text>
-          </Text>
+          )}
 
           <Text inherit>
             Practcal: <Text component="br" hiddenFrom="xs" />

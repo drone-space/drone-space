@@ -1,7 +1,7 @@
 import React from 'react';
 import { LayoutMain } from '@repo/ui';
 // import AffixNavbar from '@repo/ui';
-import { AffixAi } from '@repo/ui';
+// import { AffixAi } from '@repo/ui';
 import HeaderMain from '@web/ui/layout/headers/main';
 import NavbarMain from '@web/ui/layout/navbars/main';
 import FooterMain from '@web/ui/layout/footers/main';
@@ -22,7 +22,7 @@ export default async function LayoutMarketing({
       {/* <AffixNavbar>
         <NavbarMain />
       </AffixNavbar> */}
-      <AffixAi />
+      {/* <AffixAi /> */}
     </LayoutMain>
   );
 }
